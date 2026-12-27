@@ -263,7 +263,7 @@ function Footer({ onNavigate }: { onNavigate: (path: string) => void }) {
         <div className="footer-intro">
           <a className="brand footer-brand" href="#/" onClick={(event) => { event.preventDefault(); onNavigate('/') }}><img className="brand-mark brand-toolkit-mark" src={languageToolkitMark} alt="" aria-hidden="true" /><span><strong>Language Support Toolkit</strong><small>Every lesson is a language lesson.</small></span></a>
           <p>Helping teachers choose purposeful language support while keeping academic challenge intact.</p>
-          <p className="footer-creator">Created by <a href="https://federicoorozco.co/">Federico Orozco, EAL Specialist</a>, drawing on more than 17 years of teaching English in international contexts.</p>
+          <p className="footer-creator">Created by <a href="https://federicoorozco.co/">Federico Orozco, EAL Specialist</a>, drawing on more than 16 years in language education.</p>
         </div>
         <nav className="footer-projects" aria-labelledby="footer-projects-title">
           <h2 id="footer-projects-title">More from Lenguaje Labs</h2>
