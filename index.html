@@ -19,10 +19,33 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Language Toolkit" />
+    <meta name="author" content="Federico Orozco" />
     <title>Language Support Toolkit</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Language Support Toolkit",
+      "url": "https://www.languagesupporttoolkit.app/",
+      "description": "Practical strategies and AI prompts for making lessons more accessible for multilingual learners.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://federicoorozco.co/#person",
+        "name": "Federico Orozco",
+        "url": "https://federicoorozco.co/"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // A link to an inner page shouldn't flash the home page before the app starts.
+      if (/^#\/./.test(location.hash)) document.getElementById("root").replaceChildren();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
