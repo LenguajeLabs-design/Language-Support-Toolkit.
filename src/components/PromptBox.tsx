@@ -3,6 +3,7 @@ import type { Strategy } from '../data/strategies'
 import { Icon } from './Icon'
 import { ProficiencyGuide } from './ProficiencyGuide'
 import { LessonSlidesFields } from './LessonSlidesFields'
+import { RisingLetters } from './motion/RisingLetters'
 import { buildStrategyPrompt, defaultValues, getSessionPreferences, speakingTimingOptions, wordBankCountOptions, writingSupportOptions, type Values } from '../lib/prompt'
 
 const promptContextStorageKey = 'language-support-toolkit-prompt-context'
@@ -146,7 +147,7 @@ export function PromptBox({ strategy }: { strategy: Strategy }) {
     </details>
     <h3 className="builder-section-title">Copy your prompt</h3>
     <p className="placeholder-note" id="placeholder-help">{isVisual ? 'Paste the prompt into your AI tool and attach the original diagram, chart, or slide there. You can also add exact labels in the optional source-text area. Review the image and translations before teaching.' : <>After pasting into your AI tool, replace <code>{placeholder}</code>{isAdaptText && ' at the top of the prompt'} with your {material}.{!isWordBank && ' Review every output before teaching.'}</>}</p>
-    <div className="prompt-footer prompt-copy-actions"><span className="review-note"><Icon name={isWordBank ? 'Image' : 'Lightbulb'} size={17} />{isWordBank ? 'Four-column visual word bank' : 'Teacher review required'}</span><button className={copyState === 'success' ? 'copy-button copied' : 'copy-button'} onClick={copy} disabled={copyState === 'copying'}><Icon name={copyState === 'success' ? 'Check' : 'Clipboard'} size={17} />{copyState === 'success' ? 'Prompt copied' : copyState === 'copying' ? 'Copying…' : 'Copy customized prompt'}</button></div>
+    <div className="prompt-footer prompt-copy-actions"><span className="review-note"><Icon name={isWordBank ? 'Image' : 'Lightbulb'} size={17} />{isWordBank ? 'Four-column visual word bank' : 'Teacher review required'}</span><button className={copyState === 'success' ? 'copy-button copied' : 'copy-button'} onClick={copy} disabled={copyState === 'copying'}><Icon name={copyState === 'success' ? 'Check' : 'Clipboard'} size={17} />{copyState === 'success' ? 'Prompt copied' : copyState === 'copying' ? 'Copying…' : 'Copy customized prompt'}{copyState === 'success' && <RisingLetters homeLanguage={values.HOME_LANGUAGE} />}</button></div>
     <div role="status" aria-live="polite" aria-atomic="true">
       {copyState === 'success' && <div className="copy-success"><Icon name="Check" size={20} /><div><strong>Prompt copied.</strong><span>{isVisual ? 'Open your image-capable AI tool, paste the prompt, and attach your original visual there.' : <>Open your AI tool, paste the prompt, and replace the bracketed placeholder{isAdaptText && ' at the top'} with your {material}.</>}</span></div></div>}
       {copyState === 'error' && <p className="copy-error">Automatic copying was unavailable. Select the prompt below and copy it manually, then paste it into your school-approved AI tool{isVisual ? ' and attach your original visual there.' : <> and replace {placeholder} with your {material}.</>}</p>}

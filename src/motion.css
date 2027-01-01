@@ -1,0 +1,126 @@
+/* Motion shared with LinguaFlow (ribbons, words, highlighter) and My Multilingual Family
+   (hills, letters). Everything here is decoration: nothing needs it to be read or used. */
+.signal-cause { --signal: #f0936f; --signal-ink: #8f3a1c; }
+.signal-sequence { --signal: #f0bd4d; --signal-ink: #73500a; }
+.signal-evidence { --signal: #4cc3ac; --signal-ink: #0c6153; }
+
+/* Hero headline: words come into focus in reading order. */
+.flow-word { display: inline-block; animation: flow-word .8s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--word) * 85ms - var(--page-elapsed, 0ms)); }
+
+/* Hero ribbons: loose behind the words, gathered where they reach the field note. */
+.hero-threads { position: absolute; z-index: -1; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, .34) 42%, #000 58%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, .34) 42%, #000 58%); }
+.hero-threads canvas { display: block; width: 100%; height: 100%; }
+
+/* Hills carry the hero into the page below. */
+.hero-hills { position: absolute; z-index: 0; right: 0; bottom: -1px; left: 0; height: 128px; pointer-events: none; }
+.hero-hills svg { position: absolute; z-index: 1; bottom: 0; left: 0; width: 100%; height: 100%; animation: hill-rise 1s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--wait, 0s) - var(--page-elapsed, 0ms)); }
+.hero-hills svg:nth-child(1) { fill: #17617f; }
+.hero-hills svg:nth-child(2) { --wait: .12s; fill: #58a594; }
+.hero-hills svg:nth-child(3) { --wait: .24s; fill: #f2faf7; }
+.lesson-moment-section::before { content: none; }
+.hero-copy { padding-bottom: 150px; }
+.hero-art { padding-bottom: 96px; }
+
+/* Field note: a signal highlights its phrase in the task. */
+.lesson-snapshot::after { content: none; }
+.hero-steps span { font-size: .72rem; }
+.hero-steps p { font-size: .88rem; }
+.signal-mark { background-image: linear-gradient(var(--signal), var(--signal)), linear-gradient(color-mix(in srgb, var(--signal) 34%, transparent), color-mix(in srgb, var(--signal) 34%, transparent)); background-repeat: no-repeat; background-position: 0 100%, 0 0; background-size: 0% 2px, 0% 100%; transition: background-size .25s ease-out; }
+.signal-mark[data-on="true"] { background-size: 100% 2px, 100% 100%; transition: background-size .7s cubic-bezier(.3, .1, .2, 1); }
+.snapshot-task p { font-size: .95rem; line-height: 1.5; }
+.snapshot-signals { display: block; }
+.snapshot-signals > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.snapshot-signals button { min-height: 36px; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--signal) 60%, white); border-radius: 999px; background: color-mix(in srgb, var(--signal) 16%, white); color: var(--signal-ink); font-size: .82rem; font-weight: 750; transition: background-color .3s ease, border-color .3s ease; }
+.snapshot-signals button[aria-pressed="true"] { border-color: var(--signal-ink); background: color-mix(in srgb, var(--signal) 52%, white); }
+.snapshot-signals p { min-height: 1.4em; margin: 10px 0 0; color: #48647c; font-size: .84rem; line-height: 1.4; }
+.hero-art-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; margin: 22px 7px 0; }
+.hero-art-foot .hero-art-caption { margin: 0; font-size: .82rem; transform: none; }
+.motion-toggle { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #d8eaf3; font-size: .82rem; font-weight: 650; }
+.motion-toggle:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Support cards: a hill at the foot of each card swells to fill the one you point to. */
+.accent-blue { --hill: #c6dffc; }
+.accent-green { --hill: #c6e9cd; }
+.accent-coral { --hill: #ffd0bd; }
+.accent-purple { --hill: #dfcff6; }
+.accent-yellow { --hill: #ffe3a3; }
+.accent-teal { --hill: #bfe8df; }
+.lesson-moment, .strategy-card { overflow: hidden; isolation: isolate; }
+.lesson-moment::before, .strategy-card::before { position: absolute; z-index: -1; right: -12%; bottom: 0; left: -12%; height: 21%; border-radius: 62% 38% 0 0 / 100% 70% 0 0; background: var(--hill); content: ""; transition: height .6s cubic-bezier(.3, 1.3, .5, 1), border-radius .6s ease; }
+.strategy-card::before { height: 22%; }
+.lesson-moment:is(:hover, :focus-visible)::before, .strategy-card:is(:hover, :focus-within)::before { height: 112%; border-radius: 30% 20% 0 0 / 14% 10% 0 0; }
+.lesson-moment { grid-template-columns: 46px 1fr 18px; gap: 14px; min-height: 142px; padding: 18px 18px 36px; }
+.lesson-moment-icon { width: 46px; height: 46px; }
+.lesson-moment b { font-size: 1.12rem; line-height: 1.2; }
+.lesson-moment small { color: #35506a; font-size: .84rem; line-height: 1.4; }
+.lesson-moment .lesson-moment-category { color: #365a6c; font-size: .7rem; }
+.lesson-moment > svg { transition: transform .3s ease; }
+.lesson-moment:is(:hover, :focus-visible) > svg { transform: translateX(3px); }
+.accent-blue .card-link { color: #0c559a; }
+.accent-green .card-link { color: #135f34; }
+.accent-coral .card-link { color: #973c1f; }
+.accent-purple .card-link { color: #5a3897; }
+.accent-yellow .card-link { color: #754a00; }
+.accent-teal .card-link { color: #065e52; }
+
+/* Framework: loose strands pass through the four steps and come out as one. */
+.framework { position: relative; gap: 24px; padding: 0; border: 0; background: none; box-shadow: none; }
+.framework-thread { position: absolute; top: 0; left: 12.5%; width: 75%; height: 60px; overflow: visible; }
+.framework-thread path { fill: none; stroke: #7fb4d6; stroke-width: 1.4; stroke-dasharray: 1; vector-effect: none; }
+.framework-thread path:nth-child(2) { stroke: #4cb8a3; }
+.framework-thread path:nth-child(3) { stroke: #2f7fc0; }
+.framework-thread path:nth-child(4) { stroke: #e2a93a; }
+.framework-thread path:nth-child(5) { stroke: #e58a66; }
+.framework-step { flex-direction: column; gap: 16px; min-height: 0; padding: 0; text-align: center; }
+.framework-step > span { width: 60px; height: 60px; border: 6px solid var(--paper); background: var(--navy); color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; }
+.framework-step b { font-size: .92rem; }
+.framework-step small { font-size: .95rem; line-height: 1.45; }
+.framework[data-draw="waiting"] path { stroke-dashoffset: 1; }
+.framework[data-draw="playing"] path { animation: thread-draw 2s cubic-bezier(.45, .1, .3, 1) backwards; }
+.framework[data-draw="waiting"] .framework-step > span { background: #cfe0ee; color: var(--navy); }
+.framework[data-draw="playing"] .framework-step > span { animation: step-arrive .5s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(var(--step) * .5s); }
+
+/* Quick start: the line runs down through the five steps. */
+.quick-steps::before { transform-origin: top; animation: line-draw 1.6s cubic-bezier(.45, .1, .3, 1) backwards; }
+
+/* Copying a prompt: letters from the home language drift up from the button. */
+.copy-button { position: relative; }
+.rising-letters { position: absolute; inset: 0; pointer-events: none; }
+.rising-letters span { position: absolute; bottom: 70%; left: 50%; color: #237b4c; font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: 700; line-height: 1; opacity: 0; animation: letter-rise 2.2s cubic-bezier(.3, .4, .4, 1); animation-delay: var(--wait); }
+.rising-letters span:nth-child(3n + 2) { color: #1b65af; }
+.rising-letters span:nth-child(3n) { color: #b3492a; }
+
+@media (max-width: 980px) {
+  .hero-art { transform: none; }
+}
+@media (max-width: 680px) {
+  /* The ribbons get a strip of their own, clear of the words. */
+  .hero-threads { position: relative; inset: auto; height: 112px; margin: 0 -20px -22px; -webkit-mask-image: none; mask-image: none; }
+  .hero-copy { padding-bottom: 0; }
+  .hero-art { padding-bottom: 92px; }
+  .hero-hills { height: 74px; }
+  .lesson-moment { grid-template-columns: 46px 1fr 18px; }
+  .snapshot-signals button { min-height: 44px; }
+  .framework { grid-template-columns: 1fr; gap: 26px; max-width: 360px; margin: 0 auto; }
+  .framework-thread { display: none; }
+  .framework::before { position: absolute; top: 30px; bottom: 30px; left: 29px; width: 2px; background: #9cc6df; content: ""; transform-origin: top; }
+  .framework[data-draw="waiting"]::before { transform: scaleY(0); }
+  .framework[data-draw="playing"]::before { animation: line-draw 2s cubic-bezier(.45, .1, .3, 1) backwards; }
+  .framework .framework-step { flex-direction: row; min-height: 60px; border: 0; text-align: left; }
+  .framework-step > span { width: 60px; height: 60px; }
+}
+
+@keyframes flow-word { from { opacity: 0; filter: blur(10px); transform: translateY(.3em); } }
+@keyframes hill-rise { from { opacity: 0; transform: translateY(45%); } }
+@keyframes thread-draw { from { stroke-dashoffset: 1; } }
+@keyframes step-arrive { from { background: #cfe0ee; color: var(--navy); transform: scale(.7); } }
+@keyframes line-draw { from { transform: scaleY(0); } }
+@keyframes letter-rise {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.4); }
+  22%, 60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), -5.5rem) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-word, .hero-hills svg, .framework path, .framework .framework-step > span, .framework::before, .quick-steps::before, .rising-letters span { animation: none !important; }
+}
