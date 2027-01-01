@@ -35,6 +35,10 @@ npm run build
 
 Use a local preview for site changes and user review. Publish only when explicitly requested.
 
+## Motion
+
+Ribbons, headline words and the highlighter come from LinguaFlow Teacher; hills and rising letters come from My Multilingual Family. Styles live in `src/motion.css`, with components in `src/components/motion/`. The hero has a Pause motion button, and everything holds still when a visitor prefers reduced motion. Motion stays decorative: content must be complete without it or without JavaScript.
+
 ## Editing content
 
 Strategy text, examples, prompts, and links live in [`src/data/strategies.ts`](src/data/strategies.ts). Shared personalization and the specialized text-adaptation, word-bank, writing, speaking, and language-demands builders live in [`src/lib/prompt.ts`](src/lib/prompt.ts). `buildStrategyPrompt` selects the same builder for the form and regression checks. Components stay intentionally small and reusable in `src/components/`, so an educator can update the instructional content without redesigning pages.

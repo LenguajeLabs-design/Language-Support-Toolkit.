@@ -1,11 +1,11 @@
 import {
   Ear, Info, ArrowRight, BookMarked, BookOpen, Check, ChevronDown, Clipboard, Cog, Eye, FileText,
-  Image, Languages, Lightbulb, Menu, MessageCircle, MessageSquareMore, PencilLine,
+  Image, Languages, Lightbulb, Menu, MessageCircle, MessageSquareMore, Pause, PencilLine, Play,
   Search, ShieldCheck, Sparkles, Presentation, X,
 } from 'lucide-react'
 import type { LucideProps } from 'lucide-react'
 
-const icons = { Ear, Info, ArrowRight, BookMarked, BookOpen, Check, ChevronDown, Clipboard, Cog, Eye, FileText, Image, Languages, Lightbulb, Menu, MessageCircle, MessageSquareMore, PencilLine, Search, ShieldCheck, Sparkles, Presentation, X }
+const icons = { Ear, Info, ArrowRight, BookMarked, BookOpen, Check, ChevronDown, Clipboard, Cog, Eye, FileText, Image, Languages, Lightbulb, Menu, MessageCircle, MessageSquareMore, Pause, PencilLine, Play, Search, ShieldCheck, Sparkles, Presentation, X }
 
 export type IconName = keyof typeof icons
 
